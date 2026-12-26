@@ -7,7 +7,7 @@
   - `cargo fmt --all --check`
   - `cargo clippy --all-targets --locked -- -D warnings`
   - `cargo test --locked`
-- 上が通ったら、自分が作った PR は CI を待たずに squash マージしてよい。
+- 上が通ったら PR を出し、GitHub Actions の CI (`.github/workflows/ci.yml`) が緑になるのを待ってから、自分が作った PR を squash マージしてよい。CI が赤のままマージしない。
 - 他の人の PR はマージしない。
 - マージ方式は squash のみ。
 

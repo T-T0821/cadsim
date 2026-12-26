@@ -1,0 +1,56 @@
+# PR と main への push のたびに、CLAUDE.md の「マージ前に確かめること」と同じ3つを流す。
+# - cargo fmt --all --check
+# - cargo clippy --all-targets --locked -- -D warnings
+# - cargo test --locked (ワークスペースの全 crate)
+# 緑になってからマージする (CLAUDE.md)
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 同じ PR に新しく push したら、前の回は止める
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  # デバッグ情報を付けない。ランナーのディスクとキャッシュを小さくし、ビルドを速くする (テストの中身は変わらない)
+  CARGO_PROFILE_DEV_DEBUG: "0"
+
+jobs:
+  check:
+    name: fmt・clippy・test
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      # pages.yml の「Bevy が Linux で要るライブラリ」と同じもの
+      - name: Bevy が Linux で要るライブラリ
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pkg-config cmake nasm clang \
+            libasound2-dev libudev-dev \
+            libx11-dev libxcursor-dev libxi-dev libxrandr-dev libxkbcommon-dev libwayland-dev
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      # 保存は main でのビルドのときだけ行う (PR はそれを読むだけ)
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: ci
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: cargo fmt
+        run: cargo fmt --all --check
+      - name: cargo clippy
+        run: cargo clippy --all-targets --locked -- -D warnings
+      - name: cargo test
+        run: cargo test --locked

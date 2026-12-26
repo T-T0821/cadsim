@@ -230,6 +230,8 @@ cargo clippy --all-targets --locked -- -D warnings
 cargo test --locked
 ```
 
+PR を出すと、同じ3つが GitHub Actions (`.github/workflows/ci.yml`) でも流れます。
+
 画面に関わる変更をしたら、画面での動作確認も流してください。主な操作を自動で操作して画面を撮り、前に撮った基準画像と見比べます。結果は `target/ui-check/index.html` で見られます。
 
 ```sh
