@@ -54,7 +54,7 @@ crates/
 | --- | --- | --- |
 | core | `mod.rs` | 機能の説明 (`//!`) と、外へ出す型の `pub use` だけ |
 | | `model.rs` | データの型 |
-| | 中身を表す名前 (`sim.rs`・`kinematics.rs` など) | 計算。テストは同じファイルの `#[cfg(test)]` |
+| | 中身を表す名前 (`sim.rs`・`kinematics.rs` など) | 計算。テストは同じファイルの `#[cfg(test)]`。800 行を超えて `sim/` のように子モジュールに分けたら、テストは `sim/tests.rs` に置く |
 | | `record.rs` | プロジェクトファイルの JSON の形 (serde) |
 | | 形式の名前 (`xlsx.rs`・`slmp.rs` など) | その機能だけが使うファイル形式・通信 |
 | アプリ | `mod.rs` | `XxxPlugin` と、その機能の Resource・Event の登録。ここを読めば何がいつ動くか分かる |
@@ -74,5 +74,6 @@ crates/
   - `src/document/project/{file, document}.rs` … プロジェクトファイルの形と開く・保存の手順。寸法 (`features::annotation`)・取り込んだアニメーション・標準部品の配置の型がアプリ側にある
   - `src/features/result_export/report/` … 干渉チェックに渡す形 (`features::simulation` の `Pose`・`TriMesh`) を使う
   - `src/viewport/defeature.rs` … 表示用メッシュの簡略化 (`bevy::math` を使っている)
-- **800 行を超えるファイル。** `plantwright_core` の `flow/sim.rs`・`formats/usd.rs`・`model.rs`・`motion/chart.rs`・`conveyor/sim.rs`、アプリの `features/motion/panel/mod.rs`・`features/annotation/mod.rs`・`features/flow/panel/mod.rs`・`viewport/parts.rs` など。
+  - `src/features/annotation/geometry.rs` … 部品の頂点・稜線・面と寸法の値の計算 (`bevy::math` の `DVec3` と Bevy のシステムが混ざっている)
+- **800 行を超えるファイル。** `plantwright_core` の `formats/usd.rs`・`model.rs`・`motion/chart.rs`・`conveyor/sim.rs`・`formats/step/mod.rs`・`floor/agv_sim.rs`・`drawing/mod.rs`・`floor/figure.rs`・`formats/step/brep.rs`・`modeling/shape_tool.rs`・`motion/record.rs`、アプリの `features/flow/panel/mod.rs`・`viewport/parts.rs`・`features/motion/panel/robot.rs`・`ui/menu.rs`・`viewport/defeature.rs`。分けるときは、`flow/sim/`・`features/motion/panel/`・`features/annotation/` のように中身を動かすだけにして (振る舞いは変えない)、元のファイルには型と入口を残す。
 - **自分の Resource を `main.rs` で登録しているもの。** `Model`・`Selection`・`GizmoTool`。プラグインの順番に関わるので、動かすときは画面を確かめる。
