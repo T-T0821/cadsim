@@ -9,7 +9,7 @@
 | ファイル | 層 | 内容 |
 | --- | --- | --- |
 | `plantwright_core` の `flow/model.rs` | ドメイン | 工程モデル(`FlowModel` / `Element` / `ElementKind`)、追加・削除・並べ替え、回せない理由の検証、サンプルライン |
-| `plantwright_core` の `flow/sim.rs` | ドメイン | 離散事象シミュレーション(`Simulation`)と集計(`Report`) |
+| `plantwright_core` の `flow/sim.rs` と `flow/sim/` | ドメイン | 離散事象シミュレーション(`Simulation`)と集計(`Report`。`sim/report.rs`)。ワークの移動は `sim/transfer.rs`、ライン連携は `sim/link.rs` |
 | `plantwright_core` の `flow/palette.rs` | ドメイン | 状態・稼働率の色(3D ビュー・グラフ・Excel で共通) |
 | `plantwright_core` の `flow/factory.rs` | ドメイン | ラインのまとまり(`Line`)、別の工程モデルの取り込み(`import_line`)、ラインごとの集計(`line_summaries`)、サンプル工場 |
 | `plantwright_core` の `flow/plan.rs` | ドメイン | 品種(`Product`)・品種ごとの加工時間(`ProductTime`)・注文(`Order`)、注文ごとの結果(`OrderStats`)、表の行から計画を作る `plan_from_rows`、サンプル計画 |
