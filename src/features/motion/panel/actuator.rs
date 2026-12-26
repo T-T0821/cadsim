@@ -197,7 +197,7 @@ pub(super) fn actuator_editor(
                 ui.horizontal(|ui| {
                     let mut limited = actuator.limits.is_some();
                     if ui.checkbox(&mut limited, "").changed() {
-                        actuator.limits = limited.then(|| match actuator.kind {
+                        actuator.limits = limited.then_some(match actuator.kind {
                             ActuatorKind::RotaryTable => [-180.0, 180.0],
                             _ => [-1.0, 1.0],
                         });

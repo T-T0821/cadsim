@@ -91,7 +91,7 @@ impl Simulation {
                     count: rt.count,
                     failures: rt.failures,
                     average_cycle: (rt.count > 0 && matches!(e.kind, ElementKind::Process { .. }))
-                        .then(|| working / rt.count as f64),
+                        .then_some(working / rt.count as f64),
                     content_average: if measured > 0.0 {
                         content_area / measured
                     } else {
@@ -99,7 +99,7 @@ impl Simulation {
                     },
                     content_max: rt.content_max,
                     lead_time: (rt.count > 0 && matches!(e.kind, ElementKind::Sink))
-                        .then(|| rt.lead_sum / rt.count as f64),
+                        .then_some(rt.lead_sum / rt.count as f64),
                     energy_kwh,
                     air_m3,
                     setups: rt.setups,
@@ -191,8 +191,8 @@ impl Simulation {
             } else {
                 0.0
             },
-            cycle_time: (output > 0).then(|| measured / output as f64),
-            lead_time: (output > 0).then(|| lead_sum / output as f64),
+            cycle_time: (output > 0).then_some(measured / output as f64),
+            lead_time: (output > 0).then_some(lead_sum / output as f64),
             wip_average: if measured > 0.0 {
                 wip_area / measured
             } else {
@@ -202,7 +202,7 @@ impl Simulation {
             bottleneck: bottleneck(&elements),
             energy_kwh,
             air_m3,
-            energy_per_work_kwh: (output > 0).then(|| energy_kwh / output as f64),
+            energy_per_work_kwh: (output > 0).then_some(energy_kwh / output as f64),
             elements,
             workers,
             orders,
