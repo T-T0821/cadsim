@@ -7,6 +7,8 @@ STEP などの CAD データを読み込んで設備を並べ、ぶつかり・�
 
 ![デモラインを開いたところ](docs/screenshots/start/overview.png)
 
+装置の動きとぶつかりを確かめるところだけに絞って作り直したツール [motioncheck](https://github.com/T-T0821/motioncheck) もあります。STEP を開いて動きを付け、干渉とサイクルタイムを見るだけなら、そちらのほうが迷わず使えます。
+
 **[🌐 ブラウザでデモを触る](https://t-t0821.github.io/cadsim/)** ・ **[▶ デモ動画を見る(約 3 分)](docs/media/plantwright_demo.mp4)** ・ **[📘 操作マニュアル(画像付き)](docs/src/introduction.md)** ・ **[⬇ ダウンロード](https://github.com/T-T0821/cadsim/releases)**
 
 ## 画面の様子
@@ -286,6 +288,7 @@ README とマニュアルの画面写真は `docs/screenshots/scenarios/` の手
 | [docs/ui-check.md](docs/ui-check.md) | 画面での動作確認の自動化(手順書の書き方、基準画像の更新、結果の見かた) |
 | [docs/release.md](docs/release.md) | Windows / Mac 向けの配布パッケージと Release の作り方 |
 | [docs/licenses.md](docs/licenses.md) | 依存ライブラリのライセンスの方針と確かめ方、特許・商標で気をつける点 |
+| [docs/shared-code.md](docs/shared-code.md) | motioncheck と同じファイル(形状カーネル SMLib・動画の書き出し)の一覧と、SMLib の出どころ・手元での変更 |
 
 </details>
 

@@ -26,7 +26,7 @@ assets/web_demo/           ブラウザ版のデモ (WebAssembly) のページ�
 crates/
 └── plantwright_core/      Bevy・egui を使わないもの全部
     ├── build.rs           形状カーネル SMLib (C++) をビルドしてリンクする
-    ├── vendor/smlib/      SMLib のソース (NVIDIA usd-brep。手を加えない。ブラウザ版のために SmConfig.h の1行だけ足した)
+    ├── vendor/smlib/      SMLib のソース (NVIDIA usd-brep。手を加えない。ブラウザ版のために SmConfig.h の1行だけ足した。出どころと motioncheck との対は shared-code.md)
     ├── cpp/               SMLib を Rust から呼ぶための C の関数 (kernel.cpp: 作成・ブーリアン・テッセレーションなど、ops.cpp: フィレット・シェル・スイープ・質量特性など)
     └── src/
         ├── model.rs  shape.rs  math.rs  bvh.rs  part_mesh.rs   設計データ・形状・表示用メッシュ (機能をまたぐもの)

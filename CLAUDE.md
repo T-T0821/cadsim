@@ -27,6 +27,18 @@
 - 1ファイルはおよそ 800 行まで。超えたら画面の区切りや計算の段階で分ける。
 - 構成を変えたら docs/architecture.md も更新する。
 
+## motioncheck と同じコード
+
+- 形状カーネルと動画の書き出しは、motioncheck (https://github.com/T-T0821/motioncheck) にほぼ同じファイルがある。共通のリポジトリには分けない(持ち主の判断)。
+- 次のファイルを直したら、motioncheck の同じファイルにも同じ直しを入れる(出せないときは PR の説明に「motioncheck にも要る」と書く)。表と違いの一覧は [docs/shared-code.md](docs/shared-code.md)。
+  - `crates/plantwright_core/vendor/smlib/` (SMLib のソース。出どころと手元での変更も docs/shared-code.md)
+  - `crates/plantwright_core/cpp/kernel.cpp`・`cpp/ops.cpp`
+  - `crates/plantwright_core/src/kernel/` (`mod.rs`・`ffi.rs`・`ops.rs`・`model.rs`・`brep.rs`)
+  - `crates/plantwright_core/src/video/mp4.rs` (motioncheck では `src/export/mp4.rs`)
+  - `crates/plantwright_core/src/formats/step/brep.rs` (motioncheck では `src/scene/step/brep.rs`)
+  - `crates/plantwright_core/build.rs`
+- アプリ名やブラウザ版のための分岐のほかに、両方の違いを増やさない。対のファイルを足したり動かしたりしたら docs/shared-code.md を直す。
+
 ## README の書き方
 
 - README は使う人向け。「何ができて、どう操作するか」を中心に書く。
